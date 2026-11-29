@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import GCUModal from '@/Components/GCUModal';
 import {UserType} from "@/types/home";
 
-export default function Home({ gcuContent }: { gcuContent: string }) {
+export default function Home() {
     const { t } = useTranslation();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedType, setSelectedType] = useState<UserType | null>(null);
@@ -145,7 +145,6 @@ export default function Home({ gcuContent }: { gcuContent: string }) {
 
             <GCUModal
                 isOpen={isModalOpen}
-                content={gcuContent}
                 onAccept={handleAccept}
                 onDecline={handleDecline}
             />

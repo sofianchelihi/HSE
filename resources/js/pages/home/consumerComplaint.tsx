@@ -11,13 +11,20 @@ const INPUT_CLASS =
     'w-full bg-slate-50 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-300 focus:ring-4 focus:ring-blue-100 outline-none transition';
 
 
+type Translatable = { name: string; name_ar?: string; name_en?: string };
+
+function localizedName(item: Translatable, lang: string): string {
+    if (lang === 'ar') return item.name_ar || item.name;
+    if (lang === 'en') return item.name_en || item.name;
+    return item.name;
+}
+
 export default function consumerComplaint(props: {
     products: Array<{ id: number; name: string; brand_id: number; barcode: string }>;
-    types: Array<{ id: number; name: string }>;
-    wilayas: Array<{ id: number; name: string; communes: Array<{ id: number; name: string ,wilaya_id: number }> }>;
-}
-,) {
-    const { t } = useTranslation();
+    types: Array<{ id: number; name: string; name_ar?: string; name_en?: string }>;
+    wilayas: Array<{ id: number; name: string; name_ar?: string; name_en?: string; communes: Array<{ id: number; name: string; name_ar?: string; name_en?: string; wilaya_id: number }> }>;
+}) {
+    const { t, i18n } = useTranslation();
     const voiceFileRef = useRef<File | null>(null);
 
     const { data, setData, post, processing, errors } = useForm<{
@@ -58,9 +65,12 @@ export default function consumerComplaint(props: {
 
     const handleBarcodeChange = (e: any) => {
         setData('barcode', e);
-        let product = props.products.find((p: any) => p.barcode == e);
-        if (product) {
-            setData('product_id', product.id);
+        const input = String(e).replace(/\D/g, '');
+        if (input.length === 6) {
+            const product = props.products.find((p: any) => String(p.barcode).slice(-6) === input);
+            if (product) {
+                setData('product_id', product.id);
+            }
         }
     };
 
@@ -233,7 +243,7 @@ export default function consumerComplaint(props: {
                                     </option>
                                     {props.types.map((type) => (
                                         <option key={type.id} value={type.id}>
-                                            {type.name}
+                                            {localizedName(type, i18n.language)}
                                         </option>
                                     ))}
                                 </select>
@@ -304,7 +314,7 @@ export default function consumerComplaint(props: {
                                             key={wilaya.id}
                                             value={wilaya.id}
                                         >
-                                            {wilaya.name}
+                                            {localizedName(wilaya, i18n.language)}
                                         </option>
                                     ))}
                                 </select>
@@ -333,7 +343,7 @@ export default function consumerComplaint(props: {
                                             key={commune.id}
                                             value={commune.id}
                                         >
-                                            {commune.name}
+                                            {localizedName(commune, i18n.language)}
                                         </option>
                                     ))}
                                 </select>

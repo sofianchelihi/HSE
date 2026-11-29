@@ -1,7 +1,10 @@
 import { Dialog, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
-export default function GCUModal({ isOpen, content, onAccept, onDecline }) {
+export default function GCUModal({ isOpen, onAccept, onDecline }) {
+    const { t } = useTranslation();
+
     return (
         <Transition appear show={isOpen} as={Fragment}>
             <Dialog as="div" className="relative z-50" onClose={() => {}}>
@@ -33,11 +36,10 @@ export default function GCUModal({ isOpen, content, onAccept, onDecline }) {
                                     as="h3"
                                     className="text-xl font-bold text-slate-900"
                                 >
-                                    General Conditions of Use
+                                    {t('gcu.title')}
                                 </Dialog.Title>
-                                <div className="mt-4 max-h-64 space-y-3 overflow-y-auto pr-2 text-sm leading-relaxed text-slate-700">
-                                    {content ||
-                                        'Please accept our terms to continue.'}
+                                <div className="mt-4 max-h-64 space-y-3 overflow-y-auto pr-2 text-sm leading-relaxed text-slate-700 whitespace-pre-line">
+                                    {t('gcu.content')}
                                 </div>
 
                                 <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
@@ -46,14 +48,14 @@ export default function GCUModal({ isOpen, content, onAccept, onDecline }) {
                                         className="inline-flex justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:outline-none"
                                         onClick={onDecline}
                                     >
-                                        Decline
+                                        {t('gcu.decline')}
                                     </button>
                                     <button
                                         type="button"
                                         className="inline-flex justify-center rounded-md border border-transparent bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
                                         onClick={onAccept}
                                     >
-                                        Accept
+                                        {t('gcu.accept')}
                                     </button>
                                 </div>
                             </Dialog.Panel>

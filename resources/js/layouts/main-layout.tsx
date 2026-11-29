@@ -1,4 +1,5 @@
 import { ReactNode, useEffect } from 'react';
+import { Link } from '@inertiajs/react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
@@ -30,9 +31,16 @@ export default function MainLayout({ children }: { children: ReactNode }) {
                         </span>
                     </div>
 
-                    {/* Right: Language switcher + social icons */}
+                    {/* Right: Language switcher + support + social icons */}
                     <div className="flex items-center space-x-6">
                         <LanguageSwitcher />
+                        <Link
+                            href="/home/contact"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-100 hover:border-blue-300"
+                        >
+                            <i className="fas fa-headset text-xs" />
+                            {t('layout.support')}
+                        </Link>
                         <div className="hidden items-center space-x-4 text-slate-500 sm:flex">
                             <a href="#" className="social-icon text-lg transition hover:text-blue-600">
                                 <i className="fab fa-facebook" />

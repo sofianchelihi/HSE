@@ -21,6 +21,8 @@ Route::prefix('home')->group(function () {
     Route::get('/', [HomeController::class, 'index'])
         ->name('home.index');
 
+    Route::inertia('/contact', 'home/contact')->name('home.contact');
+
     Route::get('/consumer', [ConsumerComplaintController::class, 'index'])
         ->name('home.consumer');
 

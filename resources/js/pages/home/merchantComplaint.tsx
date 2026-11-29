@@ -10,11 +10,19 @@ import PhotoUpload from '@/Components/Home/PhotoUpload';
 const INPUT_CLASS =
     'w-full bg-slate-50 border-[1.5px] border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-blue-300 focus:ring-4 focus:ring-blue-100 outline-none transition';
 
+type Translatable = { name: string; name_ar?: string; name_en?: string };
+
+function localizedName(item: Translatable, lang: string): string {
+    if (lang === 'ar') return item.name_ar || item.name;
+    if (lang === 'en') return item.name_en || item.name;
+    return item.name;
+}
+
 export default function merchantComplaint(props: {
     products: Array<{ id: number; name: string; brand_id: number; barcode: string }>;
-    types: Array<{ id: number; name: string }>;
+    types: Array<{ id: number; name: string; name_ar?: string; name_en?: string }>;
 }) {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const voiceFileRef = useRef<File | null>(null);
     const photoFilesRef = useRef<File[]>([]);
 
@@ -223,7 +231,7 @@ export default function merchantComplaint(props: {
                                     </option>
                                     {props.types.map((type) => (
                                         <option key={type.id} value={type.id}>
-                                            {type.name}
+                                            {localizedName(type, i18n.language)}
                                         </option>
                                     ))}
                                 </select>

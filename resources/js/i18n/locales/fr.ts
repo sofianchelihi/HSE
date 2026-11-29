@@ -3,7 +3,31 @@ const fr = {
     layout: {
         brand: 'ComplaintHub',
         resetGcu: 'Réinitialiser CGU',
+        support: 'Support',
         copyright: '© 2026 ComplaintHub. Tous droits réservés.',
+    },
+
+    // GCU Modal
+    gcu: {
+        title: "Conditions Générales d'Utilisation",
+        fallback: 'Veuillez accepter nos conditions pour continuer.',
+        accept: 'Accepter',
+        decline: 'Refuser',
+        content: `En utilisant la plateforme ComplaintHub, vous acceptez les conditions suivantes :
+
+1. Objet : Cette plateforme permet aux consommateurs et commerçants de soumettre des réclamations concernant des produits.
+
+2. Collecte de données : Nous collectons votre nom, email, numéro de téléphone et les détails de votre réclamation uniquement pour traiter votre plainte.
+
+3. Utilisation des données : Vos données personnelles ne seront utilisées que pour le traitement et le suivi de votre réclamation. Elles ne seront pas partagées avec des tiers sans votre consentement.
+
+4. Confidentialité : Toutes les réclamations sont traitées de manière confidentielle et ne sont accessibles qu'au personnel autorisé.
+
+5. Responsabilité de l'utilisateur : Vous vous engagez à fournir des informations exactes et véridiques. La soumission de réclamations fausses ou trompeuses est interdite.
+
+6. Propriété intellectuelle : Tout le contenu de cette plateforme est la propriété de ComplaintHub et ne peut être reproduit sans autorisation.
+
+7. Modifications : Nous nous réservons le droit de modifier ces conditions à tout moment. L'utilisation continue de la plateforme constitue une acceptation des conditions mises à jour.`,
     },
 
     // Home page
@@ -155,6 +179,25 @@ const fr = {
         submitting: 'Envoi en cours...',
         submit: 'Soumettre la réclamation',
         dataPrivacy: 'Vos données sont sécurisées et ne seront utilisées que pour traiter votre réclamation.',
+    },
+
+    // Contact / Support
+    contact: {
+        return: 'Retour',
+        title: 'Contacter le support',
+        subtitle: 'Une question ou besoin d\'aide ? Envoyez-nous un message.',
+        name: 'Nom complet',
+        namePlaceholder: 'ex. Ahmed Benali',
+        email: 'Email',
+        emailPlaceholder: 'vous@exemple.com',
+        phone: 'Numéro de téléphone',
+        subject: 'Sujet',
+        subjectPlaceholder: 'De quoi s\'agit-il ?',
+        message: 'Message',
+        messagePlaceholder: 'Décrivez votre question ou problème en détail...',
+        submit: 'Envoyer le message',
+        submitting: 'Envoi en cours...',
+        dataPrivacy: 'Votre message est confidentiel et sera traité par notre équipe de support.',
     },
 };
 

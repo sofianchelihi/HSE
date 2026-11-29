@@ -3,7 +3,31 @@ const en = {
     layout: {
         brand: 'ComplaintHub',
         resetGcu: 'Reset GCU',
+        support: 'Support',
         copyright: '© 2026 ComplaintHub. All rights reserved.',
+    },
+
+    // GCU Modal
+    gcu: {
+        title: 'General Conditions of Use',
+        fallback: 'Please accept our terms to continue.',
+        accept: 'Accept',
+        decline: 'Decline',
+        content: `By using the ComplaintHub platform, you agree to the following terms:
+
+1. Purpose: This platform allows consumers and merchants to submit complaints about products.
+
+2. Data Collection: We collect your name, email, phone number, and complaint details solely to process your complaint.
+
+3. Data Usage: Your personal data will only be used to handle and follow up on your complaint. It will not be shared with third parties without your consent.
+
+4. Confidentiality: All complaints are treated confidentially and are only accessible to authorized personnel.
+
+5. User Responsibility: You agree to provide accurate and truthful information. Submitting false or misleading complaints is prohibited.
+
+6. Intellectual Property: All content on this platform is the property of ComplaintHub and may not be reproduced without authorization.
+
+7. Modifications: We reserve the right to modify these conditions at any time. Continued use of the platform constitutes acceptance of updated terms.`,
     },
 
     // Home page
@@ -155,6 +179,24 @@ const en = {
         submitting: 'Submitting...',
         submit: 'Submit Complaint',
         dataPrivacy: 'Your data is safe and will only be used to process your complaint.',
+    },
+    // Contact / Support
+    contact: {
+        return: 'Return',
+        title: 'Contact Support',
+        subtitle: 'Have a question or need help? Send us a message.',
+        name: 'Full Name',
+        namePlaceholder: 'e.g. Ahmed Benali',
+        email: 'Email',
+        emailPlaceholder: 'you@example.com',
+        phone: 'Phone Number',
+        subject: 'Subject',
+        subjectPlaceholder: 'What is your message about?',
+        message: 'Message',
+        messagePlaceholder: 'Describe your question or issue in detail...',
+        submit: 'Send Message',
+        submitting: 'Sending...',
+        dataPrivacy: 'Your message is confidential and will be handled by our support team.',
     },
 };
 
