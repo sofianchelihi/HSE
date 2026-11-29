@@ -48,9 +48,12 @@ export default function merchantComplaint(props: {
 
     const handleBarcodeChange = (e: any) => {
         setData('barcode', e);
-        const product = props.products.find((p: any) => p.barcode == e);
-        if (product) {
-            setData('product_id', product.id);
+        const input = String(e).replace(/\D/g, '');
+        if (input.length === 6) {
+            const product = props.products.find((p: any) => String(p.barcode).slice(-6) === input);
+            if (product) {
+                setData('product_id', product.id);
+            }
         }
     };
 
