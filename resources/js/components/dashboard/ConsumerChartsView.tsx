@@ -1,11 +1,16 @@
 import type { ConsumerCharts } from '@/types/dashboard';
 import { ChartCard } from './charts/ChartCard';
 import { HBar } from './charts/HBar';
-import { VBar } from './charts/VBar';
+import { VBar, fmtDay } from './charts/VBar';
 
 export function ConsumerChartsView({ charts }: { charts: ConsumerCharts }) {
     return (
         <div className="space-y-4 p-6">
+
+            {/* Daily trend — full width */}
+            <ChartCard title="Complaints per Day" subtitle="Daily volume trend">
+                <VBar data={charts.daily} color="#10b981" tickFormatter={fmtDay} />
+            </ChartCard>
 
             {/* Monthly trend — full width */}
             <ChartCard title="Complaints per Month" subtitle="Monthly volume trend">

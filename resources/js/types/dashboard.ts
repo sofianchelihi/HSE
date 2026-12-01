@@ -153,6 +153,7 @@ export interface ChartPoint {
 }
 
 export interface ConsumerCharts {
+    daily: ChartPoint[];
     monthly: ChartPoint[];
     byRegion: ChartPoint[];
     byBatch: ChartPoint[];
@@ -162,6 +163,7 @@ export interface ConsumerCharts {
 }
 
 export interface MerchantCharts {
+    daily: ChartPoint[];
     monthly: ChartPoint[];
     byRegion: ChartPoint[];
     byBatch: ChartPoint[];

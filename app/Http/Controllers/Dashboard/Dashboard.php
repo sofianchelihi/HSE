@@ -257,7 +257,15 @@ class Dashboard extends Controller
             ->map(fn($r) => ['name' => $r->name, 'value' => (float) $r->value])
             ->values();
 
-        return compact('monthly', 'byRegion', 'byBatch', 'byBrand', 'avgRatingProduct', 'avgRatingBrand');
+        $daily = (clone $b)
+            ->selectRaw("DATE(consumer_complaints.created_at) as name, COUNT(*) as value")
+            ->groupByRaw("DATE(consumer_complaints.created_at)")
+            ->orderBy('name')
+            ->get()
+            ->map(fn($r) => ['name' => $r->name, 'value' => (int) $r->value])
+            ->values();
+
+        return compact('daily', 'monthly', 'byRegion', 'byBatch', 'byBrand', 'avgRatingProduct', 'avgRatingBrand');
     }
 
     private function merchantCharts(array $filters): array
@@ -309,6 +317,14 @@ class Dashboard extends Controller
             ->map(fn($r) => ['name' => $r->name, 'value' => (int) $r->value])
             ->values();
 
-        return compact('monthly', 'byRegion', 'byBatch', 'byBrand');
+        $daily = (clone $b)
+            ->selectRaw("DATE(merchant_complaints.created_at) as name, COUNT(*) as value")
+            ->groupByRaw("DATE(merchant_complaints.created_at)")
+            ->orderBy('name')
+            ->get()
+            ->map(fn($r) => ['name' => $r->name, 'value' => (int) $r->value])
+            ->values();
+
+        return compact('daily', 'monthly', 'byRegion', 'byBatch', 'byBrand');
     }
 }
