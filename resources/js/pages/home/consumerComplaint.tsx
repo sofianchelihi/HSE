@@ -97,12 +97,7 @@ export default function consumerComplaint(props: {
                         </Link>
                     </div>
                     <div className="mb-4 inline-flex items-center gap-3">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-500 shadow-lg shadow-blue-500/25">
-                            <i className="fas fa-bullhorn text-white"></i>
-                        </div>
-                        <span className="text-2xl font-bold text-slate-800">
-                            Complaint<span className="text-blue-600">Hub</span>
-                        </span>
+                        <img src="/images/logo.png" alt="ComplaintHub" className="h-24" />
                     </div>
                     <h1 className="text-3xl font-extrabold text-slate-800">
                         {t('consumerComplaint.title')}

@@ -22,13 +22,8 @@ export default function MainLayout({ children }: { children: ReactNode }) {
             <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/80 shadow-sm backdrop-blur-sm">
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
                     {/* Logo */}
-                    <div className="flex items-center space-x-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 shadow-md">
-                            <i className="fas fa-bullhorn text-lg text-white" />
-                        </div>
-                        <span className="text-xl font-bold tracking-tight text-slate-800">
-                            Complaint<span className="text-blue-600">Hub</span>
-                        </span>
+                    <div className="flex items-center">
+                        <img src="/images/logo.png" alt="ComplaintHub" className="h-16" />
                     </div>
 
                     {/* Right: Language switcher + support + social icons */}
